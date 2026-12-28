@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<title>企业所得税减免去了哪里？ · DING Ziwen</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="icon" type="image/webp" href="../../assets/dz.webp"><link rel="alternate" hreflang="en" href="../../lab/jpx.html">
+</head>
+<body class="static"><div class="leaf" id="zh-jpx"
+             data-title="企业所得税减免去了哪里？ · DING Ziwen" lang="zh-Hans">
+        <div class="wrap" id="top">
+        <a class="skip" href="#main">跳至正文</a>
+        <header class="topbar">
+          <a class="brand" href="../index.html" aria-label="丁子纹 · 首页">
+            <span aria-hidden="true" class="monogram"></span>
+          </a>
+          <nav aria-label="主菜单"><a href="../index.html">首页</a><a href="../cv.html">简历</a><a href="index.html" aria-current="location">研究室</a><a href="../prompts/index.html">提示词</a><a class="journal" href="https://zoeywendelin.github.io/" rel="noopener noreferrer" target="_blank">写作与摄影 <span aria-hidden="true">↗</span></a></nav>
+          <div class="languages">
+            <span aria-current="true">中文</span><span aria-hidden="true">/</span>
+            <a class="lang" lang="en" hreflang="en" href="../../lab/jpx.html"
+              aria-label="Switch to English">EN</a>
+          </div>
+        </header>
+        <main id="main" tabindex="-1"><article class="article">
+          <div class="articlehead"><div class="meta">
+          <a href="index.html">← 研究室</a><span>硕士论文 · 2025–2026</span></div>
+          <h1>企业所得税减免去了哪里？</h1><p class="subtitle">来自日本 JPX Prime 150 企业的证据</p>
+          <p class="standfirst">我用日本上市公司的合并财报，比较实际税率变化时企业的投资、研发、雇用和分红。</p></div>
+          <div class="spread"><aside><nav aria-label="篇内导航"><a href="#question">减税之后，企业多买了设备吗？</a><a href="#measurement">从日本列报规则到投资率</a><a href="#demo">试算投资率</a><a href="#evidence">在企业内部比较不同年份</a><a href="#source">论文索引</a></nav></aside>
+          <div class="prose"><section id="question"><h2>减税之后，企业多买了设备吗？</h2><p>在分析企业如何分配减税收益之前，我先得回答一个更小的问题。假设一家企业年末的固定资产比年初多了 8，它这一年究竟投资了多少？</p><p>我用 eol 的合并财报数据，为 JPX Prime 150 成分企业整理了 2004 至 2024 财年的非平衡面板。要把不同公司的数字放在一起，第一步是核对同名科目的含义。</p></section><section id="measurement"><h2>从日本列报规则到投资率</h2><p>看到资产负债表上的「有形固定資産」，我先查阅了日本《财务报表等规则》中关于累计折旧列报的规定，再核对所用字段。关键在于，这里的金额是否已经扣除了累计折旧。</p><p>我在论文中用的是固定资产净额。若一台机器当年发生折旧，只比较两期净额，就会漏掉一部分新增投资。因此我把折旧代理值加回净额变动，再除以上期末净额。</p><p>论文用 EBITDA 与 EBIT 之差近似折旧和摊销。这个差额可能包含无形资产摊销，买卖资产、减值和并购也会影响净额。因此，这个比率只是投资强度的近似值。</p></section><figure class="figure">
+          <figcaption>例图 · 固定资产净额增加 8，新增投资为 20。</figcaption>
+          <svg viewBox="0 0 383 178" role="img" aria-label="期初固定资产净额 100，减去折旧 12，加上投资 20，期末净额为 108。">
+            <g stroke="currentColor" opacity=".16"><path d="M4 139.5H379 M4 89.5H379 M4 39.5H379"/></g>
+            <path d="M52 39H145 M145 51H238 M238 31H331" stroke="currentColor" stroke-dasharray="3 3" opacity=".7"/>
+            <g fill="currentColor"><rect x="26" y="39" width="52" height="100"/><rect x="305" y="31" width="52" height="108"/></g>
+            <rect x="119" y="39" width="52" height="12" class="loss"/>
+            <rect x="212" y="31" width="52" height="20" class="gain"/>
+            <g class="numbers"><text x="52" y="29">100</text><text x="145" y="29" class="loss">−12</text>
+              <text x="238" y="21" class="gain">+20</text><text x="331" y="21">108</text></g>
+            <g class="axis"><text x="52" y="166">期初净值</text><text x="145" y="166">折旧</text><text x="238" y="166">新增投资</text><text x="331" y="166">期末净值</text></g>
+          </svg>
+        </figure><section class="demo" id="demo" data-demo>
+          <div class="eyebrow">教学示例 · 假设数据</div>
+          <h2>试算投资率</h2>
+          <p>假设没有处置、减值或并购，三项金额的单位相同。试试把折旧从 12 改成 0。</p>
+          <div class="fields"><label>期初固定资产净额<input data-field="opening" type="number" inputmode="decimal"
+            value="100" min="0" max="1000000000" step="any" autocomplete="off" disabled></label><label>期末固定资产净额<input data-field="closing" type="number" inputmode="decimal"
+            value="108" min="0" max="1000000000" step="any" autocomplete="off" disabled></label><label>折旧代理值<input data-field="dep" type="number" inputmode="decimal"
+            value="12" min="0" max="1000000000" step="any" autocomplete="off" disabled></label></div>
+          <div class="result" aria-live="polite" aria-atomic="true">
+            <span data-equation>(108 − 100 + 12) ÷ 100</span><strong data-rate>20%</strong>
+          </div>
+          <div class="demo-tools"><button type="button" data-preset hidden>试试净额下降</button>
+          <button type="button" data-reset hidden>恢复示例</button></div>
+          <noscript>启用 JavaScript 后可修改数字。</noscript>
+          <p class="fine">若结果为负，可能有资产处置等因素，需要查阅附注。计算只在当前页面进行。</p>
+        </section><section id="evidence"><h2>在企业内部比较不同年份</h2><p>我用所得税费用除以税前利润计算企业实际税率（ETR）。全国统一变化的法定税率会被年份固定效应吸收。在控制企业和年份固定效应后，我比较的是企业自身随时间变化、又有别于共同年份变化的那部分差异。</p><p>在税前利润和所得税费用均为正的样本里，较低的 ETR 与略高的投资率相关。用样本中第 75 与第 25 百分位之差来衡量，ETR 下降约 12.6 个百分点对应的投资率升幅约为 0.07 个百分点。就业方面没有发现统计上显著的关联。</p><p>纳入亏损等观测后，投资的估计结果会改变。利润接近零时，ETR 的分母很小。递延税项也会改变分子。这些变化都可能与企业决策同时发生，因此不能把这个估计直接解读成法定减税的因果效应。</p></section><section id="source"><h2>论文索引</h2><p>数据与口径见第 2 节。投资率的构造、1% 与 99% 分位缩尾以及不同样本的估计见第 4.1 节、表 7 和表 8。演示只复现缩尾前的计算步骤。</p></section><div class="related"><h2>继续阅读</h2><a class="textlink" href="digital-services.html">平台缴税，谁来买单？ <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="dividends.html">股利税差异与企业价值 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="../cv.html#projects">回到简历 <span class="arrow" aria-hidden="true">→</span></a></div></div></div></article></main>
+        <footer id="contact">
+           <div class="contact"><span class="small">联系</span>
+           <span class="email">simonedingding*at*gmail.com</span></div>
+           <span class="copyright">© 丁子纹</span>
+           <a href="#top">回到顶部 ↑</a>
+        </footer></div></div><script src="../../assets/site.js" defer></script></body>
+</html>
