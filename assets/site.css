@@ -82,7 +82,7 @@ input, .sample pre {
   transform: scaleX(0); transition: transform .2s;
 }
 .topbar nav a[aria-current]::after, .topbar nav a:hover::after { transform: scaleX(1) }
-.journal span { font-size: .77em; vertical-align: .15em }
+.art span { font-size: .77em; vertical-align: .15em }
 .languages { justify-self: end; gap: .7em; font-size: 16px; line-height: 1 }
 .languages [aria-current] { color: var(--wine) }
 .languages [aria-hidden] { color: #9b8b7d }
@@ -136,6 +136,9 @@ input, .sample pre {
 .section-head { justify-content: space-between; gap: .7em; margin-bottom: 1.8em }
 .section-head .textlink { flex-shrink: 0 }
 .records { list-style: none; padding: 0; border-bottom: 1px solid var(--line) }
+.publications li { border-top: 1px solid var(--line); padding: 1.8em 0 }
+.publications h2 { font-size: clamp(26px, 2.45vw, 37px) }
+.publications p { color: var(--dim); margin-top: .5em }
 .record {
   display: grid;
   grid-template-columns: 4% 1fr minmax(145px, 18%) auto;
@@ -266,6 +269,9 @@ footer > a { margin-left: 2.5em; color: var(--wine) }
   .contact { width: 100% }
   .copyright { margin-left: 0 }
   footer > a { margin-left: auto }
+}
+@media (max-width: 420px) {
+  .topbar .long-label { display: none }
 }
 @media (max-width: 372px) {
   .actions, .topbar nav { font-size: 14px }
