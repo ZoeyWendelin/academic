@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<title>Research Supervision Tracker · DING Ziwen</title>
+<link rel="stylesheet" href="../assets/site.css"><link rel="icon" type="image/webp" href="../assets/dz.webp"><link rel="alternate" hreflang="zh-Hans" href="../zh/prompts/research-supervision-tracker.html">
+</head>
+<body class="static"><div class="leaf" id="en-research-supervision-tracker"
+             data-title="Research Supervision Tracker · DING Ziwen" lang="en">
+        <div class="wrap" id="top">
+        <a class="skip" href="#main">Skip to content</a>
+        <header class="topbar">
+          <a class="brand" href="../index.html" aria-label="DING Ziwen · Home">
+            <span aria-hidden="true" class="monogram"></span>
+          </a>
+          <nav aria-label="Main menu"><a href="../index.html">Home</a><a href="../cv.html">CV</a><a href="../lab/index.html"><span class="long-label">Research </span>Lab</a><a href="../journal/index.html">Journal</a><a href="index.html" aria-current="location">Prompts</a><a class="art" href="https://zoeywendelin.github.io/" rel="noopener noreferrer" target="_blank">Art <span aria-hidden="true">↗</span></a></nav>
+          <div class="languages">
+            <span aria-current="true">EN</span><span aria-hidden="true">/</span>
+            <a class="lang" lang="zh-Hans" hreflang="zh-Hans" href="../zh/prompts/research-supervision-tracker.html"
+              aria-label="切换到中文">中文</a>
+          </div>
+        </header>
+        <main id="main" tabindex="-1"><article class="article">
+          <div class="articlehead"><div class="meta">
+          <a href="index.html">← Prompts</a><span>Research collaboration</span></div>
+          <h1>Research Supervision Tracker</h1>
+          <p class="standfirst">Keep one entry per meeting or email thread. See who needs to review a decision, who will act on it and when the team can meet again.</p></div>
+          <div class="spread"><aside><nav aria-label="In this article"><a href="#example">Who still needs to review this?</a><a href="#template">Reusable prompt</a><a href="#check">Check the timeline</a></nav></aside>
+          <div class="prose"><section id="example"><h2>Who still needs to review this?</h2><p>Two emails discuss how to handle observations with missing dates. Supervisor B joined the discussion. The researcher will rerun the analysis. Supervisor A only needs to check the exclusion rule. Change A’s status from 9 to 5 and see what stays the same.</p><figure class="tracker-example">
+          <figcaption><span>E–01</span> Email thread · Fictional example</figcaption>
+          <dl>
+            <dt>Decision</dt>
+            <dd>Keep the raw records. Rerun the analysis on observations with verified dates.</dd>
+            <dt>Participants</dt>
+            <dd>Researcher and Supervisor B</dd>
+            <dt>Action owner</dt><dd>Researcher</dd>
+          </dl>
+          <div class="review-grid"><label class="review-state">Supervisor A<select autocomplete="off"><option value="0">0 · Not involved</option><option value="1">1 · Participated</option><option value="9" selected>9 · Review requested</option><option value="5">5 · Reviewed ✓</option></select></label><label class="review-state">Supervisor B<select autocomplete="off"><option value="0">0 · Not involved</option><option value="1" selected>1 · Participated</option><option value="9">9 · Review requested</option><option value="5">5 · Reviewed ✓</option></select></label><label class="review-state">Supervisor C<select autocomplete="off"><option value="0" selected>0 · Not involved</option><option value="1">1 · Participated</option><option value="9">9 · Review requested</option><option value="5">5 · Reviewed ✓</option></select></label></div>
+          <small class="tracker-mark" lang="en">ZIWEN_ChatGPT</small>
+        </figure></section><section id="template"><h2>Reusable prompt</h2><p>Paste this into ChatGPT, then use the resulting script in a new, blank Google spreadsheet. You can try it with the role labels alone. Leave out names, emails and links to working files.</p><div class="sample"><div class="copybar"><button type="button" data-copy hidden>Copy prompt</button>
+                    <span role="status"></span></div>
+                    <pre tabindex="0">Build a blank Research Supervision Tracker in Google Sheets using a bound Apps Script. Give me the complete script, setup steps and a test plan. Use only the role labels Researcher, Supervisor A, Supervisor B and Supervisor C. Never fill in names, initials or email addresses from chat history or memory. Define these four roles in one configuration block. Use it for every header, dropdown, legend and formula. The researcher keeps the log. Supervisors review entries as needed.
+
+1. Research Log
+Use one row per meeting or email thread. For a thread, use the most recent date and keep a stable reference. Add menu commands to insert at the top, sort whole rows newest first and fit row heights.
+
+Include date, reference, source, topic, three supervisor status columns, feedback, my reflections, open questions, decisions and next steps, resource links, original reference, action owner, highlight flag and actual participants. Show the latest highlighted entry above the log. Support individual filter views by source, owner or review request.
+
+Give each supervisor a distinct colour. Accept only 0 (not involved, blank), 1 (participated, light), 9 (review requested, dark) and 5 (reviewed, light with ✓). Changing a status must preserve the attendance record, action owner and notes.
+
+2. Research Timeline
+Sync only distinct dates from the log. Keep all notes in the log. Let me enter type, participants, activity, start, end and status. Show a 26-period Gantt chart with a movable start, weekly or monthly scale and a marker for the current period. Include meetings, seminars, reading, research tasks, milestones and individual periods of unavailability.
+
+Include the end date. A blank end means one day. Flag reversed dates or missing meeting participants. Check availability only for the listed participants unless All is selected. Ignore cancelled events. Flag conflicts without rescheduling.
+
+3. Setup and layout
+Initialise only in a new spreadsheet with one blank sheet. Stop safely on repeat runs. Use the OnlyCurrentDoc annotation. Do not access email, calendars, other files or external services, or send notifications. Freeze headers and wrap notes. Place ZIWEN_ChatGPT in small, light grey 8 pt type at the far right of each sheet’s top instruction area, clear of data, filters and formulas.
+
+Use fictional examples to explain how to test review changes, duplicate dates, scheduling conflicts and repeat setup. Keep test records out of the blank template. Identify any steps I need to verify in Sheets.</pre></div></section><section id="check"><h2>Check the timeline</h2><p>In a test copy, log two entries on the same day. Both rows should remain in the log, with one date on the timeline. Mark Supervisor C unavailable that day. A meeting with A and B should be clear. Add C and a conflict should appear.</p></section><div class="related"><h2>Read on</h2><a class="textlink" href="seminar.html">Build a seminar around a research question <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="reading.html">Read an empirical paragraph closely <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="../cv.html#more">Back to CV <span class="arrow" aria-hidden="true">→</span></a></div></div></div></article></main>
+        <footer id="contact">
+           <div class="contact"><span class="small">Contact</span>
+           <span class="email">simonedingding*at*gmail.com</span></div>
+           <span class="copyright">© DING Ziwen</span>
+           <a href="#top">Back to top ↑</a>
+        </footer></div></div><script src="../assets/site.js" defer></script></body>
+</html>

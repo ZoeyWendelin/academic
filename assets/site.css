@@ -171,6 +171,7 @@ input, .sample pre {
 .article { max-width: 1110px; margin-inline: auto }
 .articlehead { border-bottom: 1px solid var(--line); padding-bottom: 3em }
 .articlehead h1 { max-width: 15.25em; line-height: 1.08 }
+.title-group { display: inline-block }
 .articlehead .meta { color: var(--wine); gap: .75em 2em; justify-content: space-between; margin-bottom: 1.7em; flex-wrap: wrap }
 .subtitle { margin-top: .6em; font-size: clamp(24px, 2.45vw, 37px); color: var(--wine); font-style: italic }
 .subtitle:lang(zh) { font-style: normal }
@@ -188,6 +189,48 @@ aside a { display: block; margin-bottom: 1em }
 .sample pre { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.63 }
 .sample pre:lang(zh) { line-height: 1.85 }
 .copybar, .demo-tools { gap: 1em; flex-wrap: wrap; margin-top: 1.3em; font-size: 17px }
+.copybar:first-child { margin: 0 0 1.3em }
+.copybar:first-child:has(button[hidden]) { display: none }
+.tracker-example {
+  margin-top: 1.4em; border-block: 1px solid var(--line); padding: 1.1em 0 .65em;
+  font-size: clamp(17px, 1.32vw, 19px); line-height: 1.45;
+  container-type: inline-size;
+}
+.tracker-example figcaption { color: var(--wine); display: flex; gap: 1em; align-items: baseline }
+.tracker-example figcaption span { font-style: italic; font-size: 1.22em }
+.tracker-example dl { display: grid; grid-template-columns: 6.3em 1fr; gap: .6em 1em }
+.tracker-example dt { color: var(--dim) }
+.tracker-example dd { margin: 0 }
+.review-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75em;
+  padding-top: 1em; border-top: 1px solid var(--line);
+}
+.review-state { --deep: var(--wine); --tint: #f1dce1; color: var(--deep) }
+.review-state:nth-child(2) { --deep: #2b5069; --tint: #dce8ef }
+.review-state:nth-child(3) { --deep: #385e4f; --tint: #dfebe4 }
+.review-state select {
+  display: block; width: 100%; min-width: 0; font: inherit; font-size: 16px;
+  color: var(--ink); background: transparent; border: 1px solid var(--line);
+  padding: .4em .45em; border-radius: 0; min-height: 44px; margin-top: .35em; cursor: pointer;
+}
+.review-state select:has(option:checked:is([value="1"], [value="5"])) {
+  color: var(--deep); background-color: var(--tint); border-color: var(--tint);
+}
+.review-state select:has(option[value="9"]:checked) {
+  color: white; background-color: var(--deep); border-color: var(--deep);
+}
+.review-state option { color: var(--ink); background-color: var(--paper) }
+.tracker-mark { display: block; margin-top: 1.1em; text-align: right; font-size: 12px; color: #81776f; letter-spacing: .06em }
+@container (max-width: 650px) {
+  .review-grid { grid-template-columns: 1fr }
+  .review-state { display: grid; grid-template-columns: 6.3em 1fr; gap: 1em; align-items: center }
+  .review-state select { margin-top: 0 }
+}
+@container (max-width: 333px) {
+  .tracker-example dl { grid-template-columns: 1fr; gap: .2em }
+  .tracker-example dd { margin-bottom: .5em }
+  .review-state { grid-template-columns: 1fr; gap: .2em }
+}
 .figure { margin-top: 1.8em; text-align: center; color: var(--wine) }
 .figure figcaption { font-size: .92em }
 .figure svg { display: block; max-width: 480px; margin: .6em auto 0; width: 100%; height: auto }

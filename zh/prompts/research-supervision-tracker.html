@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<title>研究进度与导师协作管理表 · DING Ziwen</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="icon" type="image/webp" href="../../assets/dz.webp"><link rel="alternate" hreflang="en" href="../../prompts/research-supervision-tracker.html">
+</head>
+<body class="static"><div class="leaf" id="zh-research-supervision-tracker"
+             data-title="研究进度与导师协作管理表 · DING Ziwen" lang="zh-Hans">
+        <div class="wrap" id="top">
+        <a class="skip" href="#main">跳至正文</a>
+        <header class="topbar">
+          <a class="brand" href="../index.html" aria-label="丁子纹 · 首页">
+            <span aria-hidden="true" class="monogram"></span>
+          </a>
+          <nav aria-label="主菜单"><a href="../index.html">首页</a><a href="../cv.html">简历</a><a href="../lab/index.html">研究室</a><a href="../journal/index.html">期刊</a><a href="index.html" aria-current="location">提示词</a><a class="art" href="https://zoeywendelin.github.io/" rel="noopener noreferrer" target="_blank">艺术 <span aria-hidden="true">↗</span></a></nav>
+          <div class="languages">
+            <span aria-current="true">中文</span><span aria-hidden="true">/</span>
+            <a class="lang" lang="en" hreflang="en" href="../../prompts/research-supervision-tracker.html"
+              aria-label="Switch to English">EN</a>
+          </div>
+        </header>
+        <main id="main" tabindex="-1"><article class="article">
+          <div class="articlehead"><div class="meta">
+          <a href="index.html">← 提示词</a><span>研究协作</span></div>
+          <h1>研究进度与<span class="title-group">导师协作管理表</span></h1>
+          <p class="standfirst">把一次会议或一组往来邮件记成一条记录。打开研究日志就能看到谁需要审阅、谁负责下一步，再到时间轴上安排下次讨论。</p></div>
+          <div class="spread"><aside><nav aria-label="篇内导航"><a href="#example">谁还需要看这一条？</a><a href="#template">可复用的提示词</a><a href="#check">怎样检查时间轴</a></nav></aside>
+          <div class="prose"><section id="example"><h2>谁还需要看这一条？</h2><p>两封邮件都在讨论如何处理日期缺失的记录。导师 B 参与了讨论，研究者负责重跑分析，导师 A 只需核对筛选规则。试着把导师 A 的状态从 9 改为 5，看看哪些信息保持不变。</p><figure class="tracker-example">
+          <figcaption><span>E–01</span> 邮件讨论 · 虚构示例</figcaption>
+          <dl>
+            <dt>决定</dt>
+            <dd>保留原始记录。只用日期已核实的样本重跑分析。</dd>
+            <dt>参与者</dt>
+            <dd>研究者、导师 B</dd>
+            <dt>负责人</dt><dd>研究者</dd>
+          </dl>
+          <div class="review-grid"><label class="review-state">导师 A<select autocomplete="off"><option value="0">0 · 未参与</option><option value="1">1 · 已参与</option><option value="9" selected>9 · 请审阅</option><option value="5">5 · 已审阅 ✓</option></select></label><label class="review-state">导师 B<select autocomplete="off"><option value="0">0 · 未参与</option><option value="1" selected>1 · 已参与</option><option value="9">9 · 请审阅</option><option value="5">5 · 已审阅 ✓</option></select></label><label class="review-state">导师 C<select autocomplete="off"><option value="0" selected>0 · 未参与</option><option value="1">1 · 已参与</option><option value="9">9 · 请审阅</option><option value="5">5 · 已审阅 ✓</option></select></label></div>
+          <small class="tracker-mark" lang="en">ZIWEN_ChatGPT</small>
+        </figure></section><section id="template"><h2>可复用的提示词</h2><p>把下面的提示词复制到 ChatGPT，生成脚本后，在新建的空白 Google 表格中使用。保留角色代号就能试用，无需提供姓名、邮件或原表链接。</p><div class="sample"><div class="copybar"><button type="button" data-copy hidden>复制提示词</button>
+                    <span role="status"></span></div>
+                    <pre tabindex="0">请用 Google Sheets 和绑定到当前表格的 Apps Script，创建一份空白的研究进度与导师协作管理表。给出完整脚本、安装步骤和测试方法。参与者只用“研究者”和“导师 A、B、C”这四个角色代号，不从聊天记录或记忆中填入真实姓名、邮箱或姓名缩写。用同一份配置生成表头、下拉选项、图例和公式。研究者维护记录，导师按需审阅。
+
+一、研究日志（Research Log）
+一次会议或一个邮件主题记一行。合并往来邮件时采用最近日期，保留固定编号。提供顶部新增、按日期从新到旧排序和自动调整行高的菜单，排序时整行移动。
+
+每行记录日期、编号、来源、主题、三位导师各自的状态、反馈要点、我的思考、待讨论问题、决定与下一步、资料链接、原始出处、负责人、重点标记和实际参与者。顶部显示最近一条标为重点的记录。允许按来源、负责人或待审阅状态使用个人筛选视图。
+
+每位导师使用独立的颜色。只接受 0（未参与，留白）、1（已参与，浅色）、9（请审阅，深色）、5（已审阅，浅色加 ✓）。状态改变时保留实际参与者、负责人和原始记录。
+
+二、研究时间轴（Research Timeline）
+只从日志同步去重后的日期，禁止复制正文。手动填写类型、参与者、活动、开始日、结束日和进度。按周或月显示连续 26 期甘特图，可以调整起点，标出当前周期。支持会议、研讨会、阅读、研究任务、里程碑和每人各自的不可用时段。
+
+结束日计入区间，留空按一天处理。提示日期倒置或会议缺少参与者。只检查实际列出的参会人，选择全员时才检查所有人。忽略已取消的安排，遇到冲突只提示，不自动改期。
+
+三、初始化与版式
+仅在只有一个空白工作表的新文件中初始化。重复运行时停止并保留所有内容。脚本权限限于当前表格，使用 OnlyCurrentDoc 注解，不读取邮件、日历或其他文件，不调用外部服务，不发送通知。冻结表头，正文自动换行。将 ZIWEN_ChatGPT 以 8 磅浅灰小字右对齐放在两张表顶部说明栏的最右端，避开数据、筛选和公式区域。
+
+请用虚构数据说明怎样验证审阅状态切换、同日记录去重、日程冲突和重复初始化。测试数据不要写入正式模板，标明哪些步骤需要我在表格中验证。</pre></div></section><section id="check"><h2>怎样检查时间轴</h2><p>在测试副本里给同一天添加两条记录。日志应保留两行，时间轴只显示一次日期。再把导师 C 设为当天不方便参会。只邀请 A 和 B 时，会议应照常显示。加入 C 后才应提示冲突。</p></section><div class="related"><h2>继续阅读</h2><a class="textlink" href="seminar.html">把研究兴趣变成一门个人课程 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="reading.html">精读一段实证论文 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="../cv.html#more">回到简历 <span class="arrow" aria-hidden="true">→</span></a></div></div></div></article></main>
+        <footer id="contact">
+           <div class="contact"><span class="small">联系</span>
+           <span class="email">simonedingding*at*gmail.com</span></div>
+           <span class="copyright">© 丁子纹</span>
+           <a href="#top">回到顶部 ↑</a>
+        </footer></div></div><script src="../../assets/site.js" defer></script></body>
+</html>
