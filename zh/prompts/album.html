@@ -18,7 +18,7 @@
           <a class="brand" href="../index.html" aria-label="丁子纹 · 首页">
             <span aria-hidden="true" class="monogram"></span>
           </a>
-          <nav aria-label="主菜单"><a href="../index.html">首页</a><a href="../cv.html">简历</a><a href="../lab/index.html">研究室</a><a href="../journal/index.html">期刊</a><a href="index.html" aria-current="location">提示词</a><a class="art" href="https://zoeywendelin.github.io/" rel="noopener noreferrer" target="_blank">艺术 <span aria-hidden="true">↗</span></a></nav>
+          <nav aria-label="主菜单"><a href="../index.html">首页</a><a href="../cv.html">简历</a><a href="../lab/index.html">研究室</a><a href="../journal/index.html">期刊</a><a href="index.html" aria-current="location" aria-label="研究工具与提示词"><span class="long-label">研究</span>工具与提示词</a><a class="art" href="https://zoeywendelin.github.io/" rel="noopener noreferrer" target="_blank">艺术 <span aria-hidden="true">↗</span></a></nav>
           <div class="languages">
             <span aria-current="true">中文</span><span aria-hidden="true">/</span>
             <a class="lang" lang="en" hreflang="en" href="../../prompts/album.html"
@@ -27,17 +27,21 @@
         </header>
         <main id="main" tabindex="-1"><article class="article">
           <div class="articlehead"><div class="meta">
-          <a href="index.html">← 提示词</a><span>创作与编程</span></div>
+          <a href="index.html">← 研究工具与提示词</a><span>创意项目 · 创作与编程</span></div>
           <h1>给朋友做一本离线相册</h1>
-          <p class="standfirst">把生日礼物的想法写成能逐项验收的需求，尤其是换电脑后，照片和文字还能不能一起打开。</p></div>
-          <div class="spread"><aside><nav aria-label="篇内导航"><a href="#method">我怎样描述“可以带走”</a><a href="#template">可复用的提示词</a></nav></aside>
-          <div class="prose"><section id="method"><h2>我怎样描述“可以带走”</h2><p>在原电脑上关掉浏览器再打开，与把相册复制到另一台电脑上打开，是两个不同的测试。前者检验本地保存，后者检验分享文件是否真的包含照片。</p></section><section id="template"><h2>可复用的提示词</h2><p>替换方括号中的信息，练习时只使用适合分享的材料。</p><div class="sample"><pre tabindex="0">请设计一本在电脑上离线运行的[生日主题]手账。每条记录有日期、人物、照片、图片说明和感想，支持翻页与连续滚动。所有字体、脚本和图片均保存在本地，禁止网络请求。
+          <p class="standfirst">做生日相册时，我最担心的是把文件交给朋友后，照片还留在我的电脑里。于是我把“可以带走”拆成两次独立测试。</p><div class="project-actions"><a class="textlink" href="#example">查看示例 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="#template">获取提示词 <span class="arrow" aria-hidden="true">→</span></a></div></div><section class="preview" id="example"><div class="exercise"><div><span class="eyebrow">试一试</span>
+              <h2>换电脑之前</h2></div><div><p>假设你关掉浏览器，第二天重新打开，照片还在。你把相册文件拷到一台没联网的电脑上，却只看到了文字。第一个测试证明了什么？还要检查什么？</p><details>
+              <summary>对照我的思路</summary>
+              <p>第一步只验证了原设备能保存数据。第二步要检查导出文件是否包含图片本身。用两张同名但内容不同的测试图，再核对日期、图说和图片能否一一对应。</p></details></div></div></section>
+          <div class="spread"><aside><nav aria-label="篇内导航"><a href="#example">查看示例</a><a href="#method">把分享写进设计</a><a href="#template">可复用的提示词</a><a href="#check">验证与局限</a><a href="#history">更新记录</a></nav></aside>
+          <div class="prose"><section id="method"><h2>把分享写进设计</h2><p>我希望自己能继续编辑，也希望朋友拿到的那一份可以独立打开。我把可编辑的原件和只读副本分开，让每份副本标明导出时间。</p></section><section id="template"><h2>可复用的提示词</h2><p>替换方括号中的信息，练习时只使用适合分享的材料。</p><div class="sample"><pre tabindex="0">请设计一本在电脑上离线运行的[生日主题]手账。每条记录有日期、人物、照片、图片说明和感想，支持翻页与连续滚动。所有字体、脚本和图片均保存在本地，禁止网络请求。
 
 先说明数据存在哪里，再实现新增、编辑、重新打开、备份恢复和导出只读副本。只读副本要能用 U 盘带到另一台电脑，打开即可阅读。明确告诉读者副本的生成时间，原件更新后需要重新导出。
 
 最后逐项测试断网重开、换电脑、同名照片和取消导出。把已验证与尚未验证的情况分开记录。</pre>
                     <div class="copybar"><button type="button" data-copy hidden>复制提示词</button>
-                    <span role="status"></span></div></div></section><div class="related"><h2>继续阅读</h2><a class="textlink" href="seminar.html">把研究兴趣变成一门个人课程 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="../cv.html#more">回到简历 <span class="arrow" aria-hidden="true">→</span></a></div></div></div></article></main>
+                    <span role="status"></span></div></div></section><section id="check"><h2>验证与局限</h2><p>这里分享的是制作提示词和验收方法。只读副本记录导出时的内容，原件更新后要重新导出。测试时请用虚构文字和示例图片。</p></section><section class="changes" id="history"><h2>更新记录</h2>
+            <ol><li><time datetime="2026-12-29">2026-12-29</time><span>把断网重开与跨设备分享拆成两次验收，并加入同名图片测试。</span></li></ol></section><div class="related"><h2>继续阅读</h2><a class="textlink" href="seminar.html">把研究兴趣变成一门个人课程 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="../cv.html#more">回到简历 <span class="arrow" aria-hidden="true">→</span></a></div></div></div></article></main>
         <footer id="contact">
            <div class="contact"><span class="small">联系</span>
            <span class="email">simonedingding*at*gmail.com</span></div>

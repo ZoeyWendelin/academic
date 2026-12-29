@@ -18,7 +18,7 @@
           <a class="brand" href="../index.html" aria-label="DING Ziwen · Home">
             <span aria-hidden="true" class="monogram"></span>
           </a>
-          <nav aria-label="Main menu"><a href="../index.html">Home</a><a href="../cv.html">CV</a><a href="../lab/index.html"><span class="long-label">Research </span>Lab</a><a href="../journal/index.html">Journal</a><a href="index.html" aria-current="location">Prompts</a><a class="art" href="https://zoeywendelin.github.io/" rel="noopener noreferrer" target="_blank">Art <span aria-hidden="true">↗</span></a></nav>
+          <nav aria-label="Main menu"><a href="../index.html">Home</a><a href="../cv.html">CV</a><a href="../lab/index.html"><span class="long-label">Research </span>Lab</a><a href="../journal/index.html">Journal</a><a href="index.html" aria-current="location">Tools &amp; Prompts</a><a class="art" href="https://zoeywendelin.github.io/" rel="noopener noreferrer" target="_blank">Art <span aria-hidden="true">↗</span></a></nav>
           <div class="languages">
             <span aria-current="true">EN</span><span aria-hidden="true">/</span>
             <a class="lang" lang="zh-Hans" hreflang="zh-Hans" href="../zh/prompts/seminar.html"
@@ -27,11 +27,14 @@
         </header>
         <main id="main" tabindex="-1"><article class="article">
           <div class="articlehead"><div class="meta">
-          <a href="index.html">← Prompts</a><span>Pre-doctoral study</span></div>
+          <a href="index.html">← Tools &amp; Prompts</a><span>Learning systems · Pre-doctoral study</span></div>
           <h1>Build a seminar around a research question</h1>
-          <p class="standfirst">Start with a short diagnostic question and let your answer shape the next exercise. I use this to locate gaps in a new or familiar topic.</p></div>
-          <div class="spread"><aside><nav aria-label="In this article"><a href="#method">How I start a session</a><a href="#template">Reusable prompt</a></nav></aside>
-          <div class="prose"><section id="method"><h2>How I start a session</h2><p>I keep academic writing, econometrics and close reading in separate sessions. One starting question is why year effects absorb a tax rate that varies only by year. I explain it first and ask ChatGPT to follow up.</p></section><section id="template"><h2>Reusable prompt</h2><p>Adapt the text to your project. Use only material you can share.</p><div class="sample"><pre tabindex="0">Act as my seminar tutor for [subject]. Today’s question is [research question]. I have studied [background]. Check whether I can apply it.
+          <p class="standfirst">I can define a fixed effect. Can I tell when a policy coefficient cannot be estimated? I use a short exchange to find the missing step.</p><div class="project-actions"><a class="textlink" href="#example">Try the example <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="#template">Get the prompt <span class="arrow" aria-hidden="true">→</span></a></div></div><section class="preview" id="example"><div class="exercise"><div><span class="eyebrow">Try it</span>
+              <h2>Try a change of policy</h2></div><div><p>Every firm faces the same national tax rate, which changes once a year. With a full set of year effects, can I estimate a separate coefficient on the rate? What if regions change rates in different years?</p><details>
+              <summary>Compare with my reasoning</summary>
+              <p>The national rate varies only by year, so year effects absorb all of its variation. Staggered regional changes may leave differences within a year. My next question is which regions make credible comparisons.</p></details></div></div></section>
+          <div class="spread"><aside><nav aria-label="In this article"><a href="#example">Try the example</a><a href="#method">From a definition to a test</a><a href="#template">Reusable prompt</a><a href="#check">Checks and limits</a><a href="#history">Version history</a></nav></aside>
+          <div class="prose"><section id="method"><h2>From a definition to a test</h2><p>I practise writing, econometrics and close reading separately. I answer one question on my own, then ask ChatGPT to quote the part of my answer that needs work and offer one hint. After revising, I try a different case.</p></section><section id="template"><h2>Reusable prompt</h2><p>Adapt the text to your project. Use only material you can share.</p><div class="sample"><pre tabindex="0">Act as my seminar tutor for [subject]. Today’s question is [research question]. I have studied [background]. Check whether I can apply it.
 
 Start with one diagnostic problem I can try in five minutes. Ask one question at a time and wait for my answer.
 
@@ -39,7 +42,8 @@ Identify the gap that most affects my conclusion. Quote the relevant words from 
 
 End with a four-line record of the question, what I did independently, what remains uncertain and the next exercise. Separate my statements from your inferences.</pre>
                     <div class="copybar"><button type="button" data-copy hidden>Copy prompt</button>
-                    <span role="status"></span></div></div></section><div class="related"><h2>Read on</h2><a class="textlink" href="reading.html">Read an empirical paragraph closely <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="../lab/jpx.html">Where Do Corporate Tax Cuts Go? <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="../cv.html#more">Back to CV <span class="arrow" aria-hidden="true">→</span></a></div></div></div></article></main>
+                    <span role="status"></span></div></div></section><section id="check"><h2>Checks and limits</h2><p>I repeat the regional case without a hint. Even if a coefficient can be estimated, the exercise leaves its causal interpretation open.</p></section><section class="changes" id="history"><h2>Version history</h2>
+            <ol><li><time datetime="2026-12-29">2026-12-29</time><span>Added a regional variation on the tax question to test transfer.</span></li></ol></section><div class="related"><h2>Read on</h2><a class="textlink" href="reading.html">Read an empirical paragraph closely <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="../lab/jpx.html">Where Do Corporate Tax Cuts Go? <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="../cv.html#more">Back to CV <span class="arrow" aria-hidden="true">→</span></a></div></div></div></article></main>
         <footer id="contact">
            <div class="contact"><span class="small">Contact</span>
            <span class="email">simonedingding*at*gmail.com</span></div>

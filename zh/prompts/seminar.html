@@ -18,7 +18,7 @@
           <a class="brand" href="../index.html" aria-label="丁子纹 · 首页">
             <span aria-hidden="true" class="monogram"></span>
           </a>
-          <nav aria-label="主菜单"><a href="../index.html">首页</a><a href="../cv.html">简历</a><a href="../lab/index.html">研究室</a><a href="../journal/index.html">期刊</a><a href="index.html" aria-current="location">提示词</a><a class="art" href="https://zoeywendelin.github.io/" rel="noopener noreferrer" target="_blank">艺术 <span aria-hidden="true">↗</span></a></nav>
+          <nav aria-label="主菜单"><a href="../index.html">首页</a><a href="../cv.html">简历</a><a href="../lab/index.html">研究室</a><a href="../journal/index.html">期刊</a><a href="index.html" aria-current="location" aria-label="研究工具与提示词"><span class="long-label">研究</span>工具与提示词</a><a class="art" href="https://zoeywendelin.github.io/" rel="noopener noreferrer" target="_blank">艺术 <span aria-hidden="true">↗</span></a></nav>
           <div class="languages">
             <span aria-current="true">中文</span><span aria-hidden="true">/</span>
             <a class="lang" lang="en" hreflang="en" href="../../prompts/seminar.html"
@@ -27,11 +27,14 @@
         </header>
         <main id="main" tabindex="-1"><article class="article">
           <div class="articlehead"><div class="meta">
-          <a href="index.html">← 提示词</a><span>个人博士预备课程</span></div>
+          <a href="index.html">← 研究工具与提示词</a><span>学习系统 · 个人博士预备课程</span></div>
           <h1>把研究兴趣变成一门个人课程</h1>
-          <p class="standfirst">先用一个小问题诊断基础，再根据回答安排练习。适合开始一门新课，或者在旧课中找出卡住的那一步。</p></div>
-          <div class="spread"><aside><nav aria-label="篇内导航"><a href="#method">我怎样开始一节课</a><a href="#template">可复用的提示词</a></nav></aside>
-          <div class="prose"><section id="method"><h2>我怎样开始一节课</h2><p>我把学术写作、计量经济学和论文精读分开练习。每次只选一个问题，例如，为什么加入年份固定效应后无法单独估计全国统一变化的税率？我先自己解释，再让 ChatGPT 追问。</p></section><section id="template"><h2>可复用的提示词</h2><p>替换方括号中的信息，练习时只使用适合分享的材料。</p><div class="sample"><pre tabindex="0">请担任我的[课程名]讨论课老师。本次要回答的问题是[研究问题]。我熟悉[已有基础]，但请先验证我能否应用它。
+          <p class="standfirst">能说出固定效应的定义，就能判断一个政策系数能否估计吗？我用一段短问答定位自己卡住的那一步。</p><div class="project-actions"><a class="textlink" href="#example">查看示例 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="#template">获取提示词 <span class="arrow" aria-hidden="true">→</span></a></div></div><section class="preview" id="example"><div class="exercise"><div><span class="eyebrow">试一试</span>
+              <h2>换一个政策情境</h2></div><div><p>假设所有企业面对同一全国税率，税率每年调整一次。回归里已经有一整组年份固定效应，还能单独估计税率的系数吗？如果各地区在不同年份调税呢？</p><details>
+              <summary>对照我的思路</summary>
+              <p>全国税率只随年份变化，年份固定效应已经吸收了它的全部变动。各地区错开调税时，同一年内可能还存在地区间差异。接下来要问的是，哪些地区可以合理地互作比较。</p></details></div></div></section>
+          <div class="spread"><aside><nav aria-label="篇内导航"><a href="#example">查看示例</a><a href="#method">从定义到判断</a><a href="#template">可复用的提示词</a><a href="#check">验证与局限</a><a href="#history">更新记录</a></nav></aside>
+          <div class="prose"><section id="method"><h2>从定义到判断</h2><p>我把学术写作、计量经济学和论文精读分开练习。每次提出一个问题，先独立作答。请 ChatGPT 引用我回答中的一句话，只给一个提示。改过答案后，我再换一个情境检验自己。</p></section><section id="template"><h2>可复用的提示词</h2><p>替换方括号中的信息，练习时只使用适合分享的材料。</p><div class="sample"><pre tabindex="0">请担任我的[课程名]讨论课老师。本次要回答的问题是[研究问题]。我熟悉[已有基础]，但请先验证我能否应用它。
 
 先给我一道五分钟内能尝试的诊断题。一次只问一题，等我回答后再继续。
 
@@ -39,7 +42,8 @@
 
 最后用四行记录本次的问题、我已独立完成的步骤、仍需核实的内容和下次练习。区分我说过的话和你的推断。</pre>
                     <div class="copybar"><button type="button" data-copy hidden>复制提示词</button>
-                    <span role="status"></span></div></div></section><div class="related"><h2>继续阅读</h2><a class="textlink" href="reading.html">精读一段实证论文 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="../lab/jpx.html">企业所得税减免去了哪里？ <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="../cv.html#more">回到简历 <span class="arrow" aria-hidden="true">→</span></a></div></div></div></article></main>
+                    <span role="status"></span></div></div></section><section id="check"><h2>验证与局限</h2><p>如果我能脱离提示解释第二种情境，才算通过这一步。判断系数能否估计，仍然不能回答估计值是否具有因果含义。</p></section><section class="changes" id="history"><h2>更新记录</h2>
+            <ol><li><time datetime="2026-12-29">2026-12-29</time><span>加入全国和地区调税的对照题，检验能否把概念用到新情境。</span></li></ol></section><div class="related"><h2>继续阅读</h2><a class="textlink" href="reading.html">精读一段实证论文 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="../lab/jpx.html">企业所得税减免去了哪里？ <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="../cv.html#more">回到简历 <span class="arrow" aria-hidden="true">→</span></a></div></div></div></article></main>
         <footer id="contact">
            <div class="contact"><span class="small">联系</span>
            <span class="email">simonedingding*at*gmail.com</span></div>

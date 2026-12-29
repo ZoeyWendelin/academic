@@ -197,45 +197,224 @@ aside a { display: block; margin-bottom: 1em }
 .script-sample details { margin-top: 1em; border-top: 1px solid var(--line) }
 .script-sample summary { cursor: pointer; padding-top: .9em; color: var(--wine); font-size: 17px }
 .script-sample pre { max-height: min(60vh, 32em); overflow: auto; font: 14px/1.55 ui-monospace, monospace; white-space: pre; margin-top: 1em; padding: 1em; background: var(--paper); tab-size: 2 }
-.tracker-example {
-  margin-top: 1.4em; border-block: 1px solid var(--line); padding: 1.1em 0 .65em;
-  font-size: clamp(17px, 1.32vw, 19px); line-height: 1.45;
-  container-type: inline-size;
+/* The project index and case studies share anchors with the earlier prompt links. */
+.project-intro { padding-bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2.8em 5%; align-items: center }
+.project-intro h1 { font-size: clamp(46px, 5.6vw, 79px) }
+.project-intro p { font-size: clamp(19px, 1.55vw, 23px); margin: 0 }
+.project-intro .anchors { grid-column: 1/-1 }
+.collection { display: grid; grid-template-columns: 21% minmax(0, 1fr); gap: 4%; margin-top: 3.2em }
+.collection + .collection { margin-top: 2.6em }
+.collection h2 { font-size: clamp(27px, 2.7vw, 39px); color: var(--wine) }
+.collection .records { border: 0 }
+.project-item {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+  border-bottom: 1px solid var(--line); padding-bottom: 2em;
 }
-.tracker-example figcaption { color: var(--wine); display: flex; gap: 1em; align-items: baseline }
-.tracker-example figcaption span { font-style: italic; font-size: 1.22em }
-.tracker-example dl { display: grid; grid-template-columns: 6.3em 1fr; gap: .6em 1em }
-.tracker-example dt { color: var(--dim) }
-.tracker-example dd { margin: 0 }
-.review-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75em;
-  padding-top: 1em; border-top: 1px solid var(--line);
+.project-item + .project-item { padding-top: 2em }
+.project-item .record {
+  grid-column: 1; grid-template-columns: 2em minmax(0,1fr) auto; gap: 0 1em;
+  padding: 0; border: 0;
 }
-.review-state { --deep: var(--wine); --tint: #f1dce1; color: var(--deep) }
-.review-state:nth-child(2) { --deep: #2b5069; --tint: #dce8ef }
-.review-state:nth-child(3) { --deep: #385e4f; --tint: #dfebe4 }
+.project-item .num { font-size: 19px; line-height: 1.2 }
+.project-item .rec-text .kind { margin: 0 0 .55em; font-size: 16px; color: var(--wine); line-height: 1.4 }
+.project-item .rec-text > span:last-child { max-width: 34em }
+.project-item .rec-text strong { font-size: clamp(26px, 2.15vw, 34px) }
+.project-actions { display: flex; align-items: center; gap: .8em 1.55em; flex-wrap: wrap; margin-top: 1.45em; font-size: 18px }
+.project-item .project-actions { grid-column: 1; margin: 1.1em 0 0 3em }
+.project-item .project-actions a { font-size: 17px }
+.project-actions a:last-child { border-color: transparent; color: var(--dim) }
+.project-actions a:last-child:hover { color: var(--wine); border-color: currentColor }
+.project-figure { grid-area: 1/2/3; width: clamp(251px, 23vw, 339px); margin-left: 1.8em }
+.project-figure > span { display: block; font-size: 15px; margin-top: .8em; color: var(--dim); text-align: center }
+.mini-log { font: 13px/1.2 Arial, sans-serif; box-shadow: 0 7px 16px #462c3010 }
+.mini-log div { padding: 1.05em; text-transform: uppercase; letter-spacing: .05em; font-size: 11px; background: #40375e; color: white }
+.mini-log table { width: 100%; border-collapse: collapse; text-align: left; background: #fff }
+.mini-log td, .mini-log th { padding: .52em .75em; border: 1px solid #e3e1e9 }
+.mini-log th { color: #40375e; background: #f2eff8; font-size: 12px }
+.mini-log :is(td, th):not(:first-child) { width: 16%; text-align: center }
+.preview { margin-top: 2em; min-width: 0; border-bottom: 1px solid var(--line); padding-bottom: 2em }
+.preview-intro { display: flex; align-items: baseline; justify-content: space-between; gap: .7em 2em; flex-wrap: wrap; margin-bottom: 1.3em }
+.preview h2 { font-size: clamp(28px, 2.7vw, 38px) }
+.preview-intro p { font-size: 16px; color: var(--dim) }
+.exercise { display: grid; grid-template-columns: 31% minmax(0,1fr); gap: 1.3em 6%; align-items: start }
+.exercise h2 { margin-top: .45em }
+.exercise p { font-size: clamp(19px, 1.65vw, 23px) }
+.exercise summary { margin-top: 1.15em; color: var(--wine); cursor: pointer }
+.exercise details p { margin-top: .85em; padding: .9em 1.2em; background: var(--light); border-left: 2px solid var(--wine); font-size: 18px }
+.changes ol { padding: 0; list-style: none; margin-top: 1.2em }
+.changes li { display: grid; grid-template-columns: 7em 1fr; gap: .25em .75em; font-size: 18px; padding-block: .9em; border-top: 1px solid var(--line) }
+.changes time { color: var(--wine); font-variant-numeric: tabular-nums }
+@media (max-width: 1110px) {
+  .collection { grid-template-columns: 1fr; gap: 1.5em; margin-top: 2.3em }
+  .project-figure { width: 29vw }
+}
+@media (max-width: 950px) {
+  .topbar { grid-template-columns: auto 1fr auto; column-gap: 1.2em }
+  .topbar nav { gap: 1.9vw; justify-content: center }
+  .project-intro { grid-template-columns: 1fr; gap: 1.5em }
+  .project-intro p { max-width: 40em }
+}
+@media (max-width: 760px) {
+  .topbar { grid-template-columns: 1fr auto }
+  .project-item .record { grid-template-columns: minmax(0,1fr) auto; gap: 0 .6em }
+  .project-item .rec-text { grid-area: 1/1 }
+  .project-item .num { display: none }
+  .project-item .project-actions { margin-left: 0 }
+  .project-item .project-actions a { font-size: 16px }
+  .project-actions { font-size: 17px; gap: .55em 1.1em }
+  .project-figure { grid-area: 2/1; width: min(100%, 365px); margin: 1.3em 0 0 }
+  .project-intro h1:lang(zh) { font-size: clamp(30px, 8.6vw, 43px) }
+  .project-intro h1:lang(en) { font-size: clamp(38px, 10vw, 52px) }
+  .project-intro .anchors { column-gap: 1em; font-size: 16px }
+  .exercise, .changes li { grid-template-columns: 1fr }
+  .collection { margin-top: 1.85em }
+  .collection + .collection { margin-top: 1.85em }
+  .collection h2 { font-size: 27px }
+  .project-item .rec-text strong { font-size: 24px }
+  .project-item + .project-item { padding-top: 1.5em }
+}
+
+/* Spreadsheet colours and status marks mirror the bound Apps Script. */
+.workbook { container-type: inline-size; min-width: 0; --purple: #40375e; --grid: #e3e1e9; --purple-tint: #f2eff8 }
+.workbar, .trial, .review-grid, .wide-hint { display: none }
+.workbook.ready :is(.static-title, [hidden]) { display: none }
+.workbook.ready .workbar, .sheet-tabs, .work-options, .choices, .try-row { display: flex; align-items: center; flex-wrap: wrap }
+.workbar { justify-content: space-between; gap: .7em 1em; margin-bottom: .8em }
+.sheet-tabs { background: var(--purple-tint); font-size: 17px; gap: 2px }
+.workbar button { background: transparent; min-height: 42px; border: 0; color: var(--purple); padding: .54em 1em }
+.workbar button[aria-pressed=true] { background: var(--purple); color: white }
+.workbar button:hover { text-decoration: underline; text-underline-offset: .23em }
+.work-options, .choices { gap: .15em 1.25em; font-size: 16px; color: var(--purple) }
+.work-options button { padding-inline: 0; color: var(--wine) }
+.workbook :is(.work-options, .choices) label { display: flex; gap: .45em; align-items: center; cursor: pointer; min-height: 40px }
+.workbook input[type=checkbox] { width: 17px; height: 17px; margin: 0; accent-color: var(--purple); cursor: pointer }
+.sheet-scroll { max-width: 100%; overflow: auto; border: 1px solid #c7c2d2; background: #fff; overscroll-behavior-x: contain }
+.expanded .sheet-scroll { max-height: min(58vh, 520px) }
+.sheet-grid { width: 100%; table-layout: fixed; border-spacing: 0; font: 13px/1.35 Arial, sans-serif; color: #29263d; text-align: left }
+.sheet-grid :is(td, th) { border: solid var(--grid); border-width: 0 1px 1px 0; padding: .65em .58em; vertical-align: top }
+.sheet-grid tr:last-child > * { border-bottom-width: 0 }
+.sheet-grid tr > :last-child { border-right: 0 }
+.sheet-grid th { font-size: 12px; font-weight: 600 }
+.sheet-grid tr > :first-child, .sheet-grid .letters > * {
+  background: #f5f5f7; color: #605e69; width: 34px; text-align: center;
+  vertical-align: middle; padding: .45em 0; font-weight: normal; font-size: 12px;
+}
+.sheet-grid .letters th { width: auto }
+.sheet-grid .letters > * { position: sticky; top: 0; z-index: 1 }
+.sheet-grid tr > :first-child { position: sticky; left: 0; z-index: 1 }
+.sheet-grid .letters > :first-child { z-index: 2 }
+.sheet-grid .columns th:not(:first-child), .sheet-grid .sheet-title td { background: var(--purple); color: #fff; vertical-align: middle }
+.sheet-grid tbody td { height: 51px; vertical-align: middle }
+.sheet-grid .team td, .time-grid .date-row td { background: var(--purple-tint); color: var(--purple) }
+.sheet-grid .groups td { background: #dcd4ed }
+.sheet-grid .band td { font-size: 12px; font-weight: 600; padding-block: .6em }
+.log-grid .letters .c-A { width: 9% }
+.log-grid .letters .c-B { width: 8% }
+.log-grid .letters .c-C { width: 12% }
+.log-grid .letters .c-D { width: 13% }
+.log-grid .letters :is(.c-E,.c-F,.c-G) { width: 8% }
+.log-grid :is(.c-E,.c-F,.c-G):not(.letters *) { text-align: center }
+.c-E, .review-state:nth-child(1) { --deep: #7745a5; --tint: #e9d9fa }
+.c-F, .review-state:nth-child(2) { --deep: #2866a4; --tint: #d8eafb }
+.c-G, .review-state:nth-child(3) { --deep: #b86b24; --tint: #ffe5cc }
+.log-grid .columns th:is(.c-E,.c-F,.c-G), .status[data-state="9"] { background: var(--deep) }
+.status:is([data-state="1"],[data-state="5"]) { background: var(--tint); color: var(--deep); font-weight: bold; font-size: 16px }
+.log-grid tbody .c-O:not(:empty) { background: #fff0c9; color: #75551b }
+.log-grid [data-entry]:has([aria-pressed=true]) > :first-child { background: #e9e1f6; color: var(--purple); font-weight: bold }
+.sheet-grid .columns th { box-shadow: inset 0 -1px #e3e1e9 }
+.sheet-grid .c-D [data-pick] {
+  text-align: left; font-size: inherit; padding: 0; border: 0; background: none;
+  line-height: inherit; color: var(--purple); width: 100%; min-height: 32px;
+}
+.ready .log-grid [data-pick] { text-decoration: underline; text-decoration-color: #b4a9c5; text-underline-offset: .2em }
+.ready .log-grid [data-pick][aria-pressed=true] { font-weight: bold; text-decoration-color: currentColor }
+.ready .log-grid [data-pick]:hover { color: var(--wine) }
+.time-grid .date-row td { height: auto; font-size: 12px }
+.time-grid .date-row td:not(:empty) { background: #e8d7fa; color: #603f87 }
+.time-grid .date-row td:nth-child(-n+10) { background: #e9e1f6; font-weight: bold }
+.time-grid .letters :is(.c-A,.c-B,.c-C,.c-G) { width: 13% }
+.time-grid .letters :is(.c-D,.c-E) { width: 9.5% }
+.time-grid td { height: 41px }
+.time-grid .columns th:nth-child(n+9), .time-grid .date-row td { text-align: center }
+.time-grid .bar { background: #b7d8f1 }
+.time-grid [data-task=leave] .bar { background: #ffe5cc }
+.time-grid :is([data-task=done],[data-task=reading]) .bar { background: #9dceb4 }
+.time-grid :is([data-task=task],[data-task=paper]) .bar { background: #c7e6d4 }
+.time-grid [data-task=milestone] .bar { background: #f6dfa6 }
+.time-grid .conflict .c-G { background: #fce1de; color: #9b302f }
+.log-grid .team td:nth-of-type(2) { background: #e9d9fa }
+.log-grid .team td:nth-of-type(3) { background: #d8eafb }
+.log-grid .team td:nth-of-type(4), .time-grid .team td:nth-of-type(5) { background: #ffe5cc }
+.time-grid .team td:nth-of-type(3) { background: #e9d9fa }
+.time-grid .team td:nth-of-type(4) { background: #d8eafb }
+.time-grid .team td:nth-of-type(6) { background: #d7eee2 }
+.time-grid .scale td:is(:nth-of-type(2),:nth-of-type(4)) { background: #fff0c9 }
+.expanded .compact-only, .workbook:not(.expanded) .expand-only { display: none }
+.workbook:not(.expanded) .log-grid :is(.c-I,.c-J,.c-L,.c-M,.c-N,.c-O,.c-P),
+.workbook:not(.expanded) .time-grid :is(.c-A,.c-F),
+.workbook:not(.expanded) .time-grid tr:not(.date-row) > :nth-child(n+15),
+.workbook:not(.expanded) .time-grid .date-row > :nth-child(n+17) { display: none }
+.expanded .log-grid { width: 2780px }
+.expanded .time-grid { width: 3760px }
+.expanded .log-grid .letters :is(.c-A,.c-B,.c-E,.c-F,.c-G,.c-O), .expanded .time-grid .letters th:not(:first-child) { width: 104px }
+.expanded .log-grid .letters :is(.c-C,.c-N), .expanded .time-grid .letters :is(.c-A,.c-B,.c-G) { width: 165px }
+.expanded .log-grid .letters :is(.c-D,.c-P), .expanded .time-grid .letters .c-C { width: 224px }
+.sheet-note, .wide-hint { font-size: 16px; color: var(--dim); margin-top: .85em }
+.expanded .wide-hint { display: block; color: var(--wine) }
+.try-row { gap: 1em 3%; justify-content: space-between; padding-top: 1.6em; align-items: start }
+.try-row > div:first-child { flex: 1 1 340px }
+.try-row h3 { font-size: 24px; color: var(--wine) }
+.try-row p { margin-top: .5em }
+.try-row dl { display: grid; grid-template-columns: auto 1fr; gap: .2em .8em; font-size: 16px; margin: .7em 0 0 }
+.try-row dt { color: var(--dim) }
+.try-row dd { margin: 0 }
+.ready .review-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .7em; flex: 1.25 1 515px }
+.review-state { color: var(--purple); font-size: 16px }
 .review-state select {
-  display: block; width: 100%; min-width: 0; font: inherit; font-size: 16px;
-  color: var(--ink); background: transparent; border: 1px solid var(--line);
-  padding: .4em .45em; border-radius: 0; min-height: 44px; margin-top: .35em; cursor: pointer;
+  display: block; font: inherit; font-size: 16px; width: 100%; min-width: 0; border: 1px solid var(--line);
+  background: transparent; padding: .4em; min-height: 44px; margin-top: .35em; cursor: pointer; color: var(--ink);
 }
-.review-state select:has(option:checked:is([value="1"], [value="5"])) {
-  color: var(--deep); background-color: var(--tint); border-color: var(--tint);
-}
-.review-state select:has(option[value="9"]:checked) {
-  color: white; background-color: var(--deep); border-color: var(--deep);
-}
+.review-state select:has(option:checked:is([value="1"], [value="5"])) { background: var(--tint); border-color: var(--tint) }
+.review-state select:has(option[value="9"]:checked) { color: white; background: var(--deep); border-color: var(--deep) }
 .review-state option { color: var(--ink); background-color: var(--paper) }
-@container (max-width: 650px) {
-  .review-grid { grid-template-columns: 1fr }
-  .review-state { display: grid; grid-template-columns: 6.3em 1fr; gap: 1em; align-items: center }
+.ready .trial { display: block; flex: 1 1 432px }
+.trial .availability { padding: .6em .9em; background: #e1eee8; color: #244b3d; margin-top: .65em }
+.trial .conflict { background: #fce1de; color: #9b302f }
+@container (max-width: 980px) {
+  .workbook:not(.expanded) .log-grid .c-K, .workbook:not(.expanded) .time-grid :is(.c-D,.c-E) { display: none }
+  .workbook:not(.expanded) .log-grid .letters :is(.c-E,.c-F,.c-G) { width: 11% }
+  .workbook:not(.expanded) .time-grid .letters :is(.c-B,.c-C,.c-G) { width: 15% }
+}
+@container (max-width: 740px) {
+  .workbook:not(.expanded) .log-grid :is(.c-B,.c-C,.c-H), .workbook:not(.expanded) .time-grid :is(.c-B,.c-G) { display: none }
+  .workbook:not(.expanded) .log-grid .letters .c-A { width: 20% }
+  .workbook:not(.expanded) .log-grid .letters :is(.c-E,.c-F,.c-G) { width: 15% }
+  .workbook:not(.expanded) .log-grid .letters .c-D { width: auto }
+  .workbook:not(.expanded) .time-grid .letters .c-C { width: 23% }
+  .workbook:not(.expanded) .sheet-grid tr > :first-child { width: 26px }
+  .workbook:not(.expanded) .sheet-grid :is(td, th):not(:first-child) { padding: .54em .23em }
+  .workbook:not(.expanded) .sheet-grid th { font-size: 11px }
+}
+@container (max-width: 570px) {
+  .ready .review-grid { grid-template-columns: 1fr; gap: .5em; flex-basis: 100% }
+  .review-state { display: grid; grid-template-columns: 6.5em minmax(0,1fr); gap: .45em; align-items: center }
   .review-state select { margin-top: 0 }
+  .workbook.ready .workbar { flex-direction: column; align-items: stretch; gap: .35em }
+  .sheet-tabs { font-size: 16px }
+  .sheet-tabs button { flex: 1; padding: .6em .2em }
+  .work-options { justify-content: space-between }
+  .workbook:not(.expanded) .log-grid .columns :is(.c-E,.c-F,.c-G) { font-size: 0 }
+  .workbook:not(.expanded) .log-grid .columns :is(.c-E,.c-F,.c-G)::after { font-size: 13px }
+  .log-grid .columns .c-E::after { content: "A" }
+  .log-grid .columns .c-F::after { content: "B" }
+  .log-grid .columns .c-G::after { content: "C" }
+  .expanded .log-grid .columns th::after { content: none }
+  .workbook:not(.expanded) .time-grid .columns th:nth-child(n+9) { line-height: 1.15 }
+  .workbook:not(.expanded) .time-grid :is(.c-M) { display: none }
+  .workbook:not(.expanded) .time-grid .date-row td { font-size: 11px }
+  .sheet-note, .wide-hint { font-size: 15px }
 }
-@container (max-width: 333px) {
-  .tracker-example dl { grid-template-columns: 1fr; gap: .2em }
-  .tracker-example dd { margin-bottom: .5em }
-  .review-state { grid-template-columns: 1fr; gap: .2em }
-}
+
 .figure { margin-top: 1.8em; text-align: center; color: var(--wine) }
 .figure figcaption { font-size: .92em }
 .figure svg { display: block; max-width: 480px; margin: .6em auto 0; width: 100%; height: auto }
@@ -318,14 +497,15 @@ footer > a { margin-left: 2.5em; color: var(--wine) }
   .copyright { margin-left: 0 }
   footer > a { margin-left: auto }
 }
-@media (max-width: 420px) {
+@media (max-width: 510px) {
   .topbar .long-label { display: none }
+  .topbar nav a:lang(zh) { font-size: clamp(14px, 4.2vw, 17px) }
 }
 @media (max-width: 372px) {
   .actions, .topbar nav { font-size: 14px }
   .actions .button { padding: .85em 1em }
   .topbar nav a { letter-spacing: 0 }
-  .topbar nav a:lang(zh) { font-size: 15px }
+  .topbar nav a:lang(zh) { font-size: 14px }
   .hero h1 { font-size: 14.75vw }
   .section-head .textlink { font-size: 14px }
 }
