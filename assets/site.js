@@ -86,12 +86,14 @@
     copy.hidden = false;
     const english = copy.closest(".leaf").lang === "en";
     const text = copy.closest(".sample").querySelector("pre");
-    const status = copy.nextElementSibling;
+    const status = copy.parentElement.querySelector('[role="status"]');
     copy.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(text.textContent);
         status.textContent = english ? "Copied" : "已复制";
       } catch {
+        const details = text.closest("details");
+        if (details) details.open = true;
         const range = document.createRange();
         range.selectNodeContents(text);
         const selection = window.getSelection();
@@ -99,6 +101,24 @@
         selection.addRange(range);
         status.textContent = english ? "Text selected. Copy it manually." : "已选中文字，请手动复制。";
       }
+    });
+  }
+
+  // Save exactly the displayed version, including offline. The static href also works without JS.
+  for (const save of document.querySelectorAll("[data-save]")) {
+    if (!URL.createObjectURL) continue;
+    save.hidden = false;
+    save.addEventListener("click", event => {
+      const code = save.closest(".script-sample").querySelector("pre code").textContent;
+      const url = URL.createObjectURL(new Blob([code], {type: "text/plain;charset=utf-8"}));
+      event.preventDefault();
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = save.dataset.save;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
     });
   }
 })();

@@ -190,7 +190,13 @@ aside a { display: block; margin-bottom: 1em }
 .sample pre:lang(zh) { line-height: 1.85 }
 .copybar, .demo-tools { gap: 1em; flex-wrap: wrap; margin-top: 1.3em; font-size: 17px }
 .copybar:first-child { margin: 0 0 1.3em }
-.copybar:first-child:has(button[hidden]) { display: none }
+.script-sample { padding: clamp(16px, 2vw, 28px) }
+.script-sample .copybar { gap: .8em 1.2em; margin-bottom: 0 }
+.script-sample .copybar:not(:has(a, button:not([hidden]))) { display: none }
+.script-sample .save-source { background: transparent; color: var(--wine); border: none; padding: .45em 0; text-decoration: underline; text-underline-offset: .25em }
+.script-sample details { margin-top: 1em; border-top: 1px solid var(--line) }
+.script-sample summary { cursor: pointer; padding-top: .9em; color: var(--wine); font-size: 17px }
+.script-sample pre { max-height: min(60vh, 32em); overflow: auto; font: 14px/1.55 ui-monospace, monospace; white-space: pre; margin-top: 1em; padding: 1em; background: var(--paper); tab-size: 2 }
 .tracker-example {
   margin-top: 1.4em; border-block: 1px solid var(--line); padding: 1.1em 0 .65em;
   font-size: clamp(17px, 1.32vw, 19px); line-height: 1.45;
@@ -220,7 +226,6 @@ aside a { display: block; margin-bottom: 1em }
   color: white; background-color: var(--deep); border-color: var(--deep);
 }
 .review-state option { color: var(--ink); background-color: var(--paper) }
-.tracker-mark { display: block; margin-top: 1.1em; text-align: right; font-size: 12px; color: #81776f; letter-spacing: .06em }
 @container (max-width: 650px) {
   .review-grid { grid-template-columns: 1fr }
   .review-state { display: grid; grid-template-columns: 6.3em 1fr; gap: 1em; align-items: center }
