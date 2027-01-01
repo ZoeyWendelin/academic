@@ -29,7 +29,7 @@
           <div class="articlehead"><div class="meta">
           <a href="index.html">← 研究工具与提示词</a><span>研究工具 · Google Sheets 脚本</span></div>
           <h1>研究进度与<span class="title-group">导师协作管理表</span></h1>
-          <p class="standfirst">如果有导师错过了讨论，怎样才能一眼找到当时的决定、待审阅的内容和下次会议时间？我把这些信息放进两张相互关联的工作表。</p><div class="project-actions"><a class="textlink" href="#example">试用管理表 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="#template">获取脚本 <span class="arrow" aria-hidden="true">→</span></a></div></div><section class="preview" id="example"><div class="preview-intro"><h2>工作表预览</h2><p>所有记录均为虚构。预览在本页运行，不连接 Google 账号。</p></div><div class="workbook" data-workbook>
+          <p class="standfirst">如果有导师错过了讨论，怎样才能一眼找到当时的决定、待审阅的内容和下次会议时间？我把这些信息放进两张相互关联的工作表。</p><div class="project-actions"><a class="textlink" href="#example">试用管理表 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="#collaboration">人机协作 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="#template">获取脚本 <span class="arrow" aria-hidden="true">→</span></a></div></div><section class="preview" id="example"><div class="preview-intro"><h2>工作表预览</h2><p>所有记录均为虚构。预览在本页运行，不连接 Google 账号。</p></div><div class="workbook" data-workbook>
     <div class="workbar">
       <div class="sheet-tabs" role="group" aria-label="切换工作表">
         <button type="button" data-sheet="log" aria-pressed="true">研究日志</button>
@@ -48,9 +48,9 @@
       <div class="sheet-note">2030 年 4 月 · A、B、C 代表三位导师。深色表示请审阅，浅色表示已参与，打勾表示已审阅。</div>
       <div class="try-row">
         <div><h3 data-row-title>第 7 行 · E–04</h3>
-        <p>试着将导师 A 改为 5，或点选其他主题。审阅状态的变化不会改动参会记录。</p>
+        <p>试着将导师 A 改为 5，或点选其他主题。改变审阅状态不会改动原来的参与人名单。</p>
         <dl aria-live="polite"><dt>决定</dt><dd data-decision-text>用已核实的日期重新分析。</dd>
-        <dt>参会人</dt><dd data-who-text>研究者、导师 B</dd>
+        <dt>参与人</dt><dd data-who-text>研究者、导师 B</dd>
         <dt>负责人</dt><dd data-owner-text>研究者</dd></dl></div>
         <div class="review-grid"><label class="review-state">导师 A<select autocomplete="off" disabled><option value="0">0 · 未参与</option><option value="1">1 · 已参与</option><option value="9" selected>9 · 请审阅</option><option value="5">5 · 已审阅 ✓</option></select></label><label class="review-state">导师 B<select autocomplete="off" disabled><option value="0">0 · 未参与</option><option value="1" selected>1 · 已参与</option><option value="9">9 · 请审阅</option><option value="5">5 · 已审阅 ✓</option></select></label><label class="review-state">导师 C<select autocomplete="off" disabled><option value="0" selected>0 · 未参与</option><option value="1">1 · 已参与</option><option value="9">9 · 请审阅</option><option value="5">5 · 已审阅 ✓</option></select></label></div>
       </div>
@@ -83,8 +83,10 @@
     <small class="wide-hint">向右滚动查看其余列。</small>
     <noscript>启用 JavaScript 可操作这两张示例表。</noscript>
     </div></section>
-          <div class="spread"><aside><nav aria-label="篇内导航"><a href="#example">试用管理表</a><a href="#method">为什么分成两张表</a><a href="#template">获取脚本</a><a href="#setup">首次设置</a><a href="#check">验证与局限</a><a href="#history">更新记录</a></nav></aside>
-          <div class="prose"><section id="method"><h2>为什么分成两张表</h2><p>会议记录回答“当时决定了什么”。时间轴回答“下一步什么时候做”。我把同一主题的往来邮件合在一行，单独记录参会人、负责人和每位导师的审阅状态。即使导师事后补看了材料，也能保留当时的参会记录。</p><p>我让时间轴只汇总日志日期。同一天开会和发邮件，日志保留两条，时间轴只出现一个日期。未来的任务和休假由团队自行填写。</p></section><section id="template"><h2>获取脚本</h2><p>复制完整代码，或下载 .gs 文件，用文本编辑器打开。中英文页面提供同一份脚本，表内标签使用英文。</p><div class="sample script-sample">
+          <div class="spread"><aside><nav aria-label="篇内导航"><a href="#example">试用管理表</a><a href="#method">为什么分成两张表</a><a href="#collaboration">人机协作</a><a href="#template">获取脚本</a><a href="#setup">首次设置</a><a href="#check">验证与局限</a><a href="#history">更新记录</a></nav></aside>
+          <div class="prose"><section id="method"><h2>为什么分成两张表</h2><p>日志回答“当时决定了什么”。我把同一主题的往来邮件合在一行，让读者一次看完讨论的来龙去脉。时间轴回答“下一步什么时候做”。</p><p>我让时间轴只汇总日志日期。同一天开会和发邮件，日志保留两条，时间轴只出现一个日期。未来的任务和休假由团队自行填写。</p></section><section class="collaboration" id="collaboration">
+          <a href="#top" class="context">研究进度与导师协作管理表 ↑</a><h2>人机协作</h2>
+          <dl class="notes"><div><dt>我的设计</dt><dd>我把审阅设为可选项。参与人名单单独保存，每位导师的状态可以从未参与（0）或已参与（1）改成请审阅（9），审阅后再改为已审阅（5）。</dd></div><div><dt>ChatGPT 的角色</dt><dd>我请 ChatGPT 把这套规则写成 Google Apps Script，并用虚构记录搭建网页预览，便于逐项试验。</dd></div><div><dt>我的检验方法</dt><dd>第 8 行的导师 C 缺席了会议，后来读了纪要。邮件也能这样记录。把第 7 行导师 A 从 9 改成 5，勾号出现后，参与人仍应只有研究者和导师 B，负责人也不变。</dd></div></dl><a class="textlink" href="#example">在管理表中验证 <span class="arrow" aria-hidden="true">→</span></a></section><section id="template"><h2>获取脚本</h2><p>复制完整代码，或下载 .gs 文件，用文本编辑器打开。中英文页面提供同一份脚本，表内标签使用英文。</p><div class="sample script-sample">
           <div class="copybar"><button type="button" data-copy hidden>复制代码</button>
             <a class="save-source" href="../../prompts/Research_Supervision_Tracker.gs" download="Research_Supervision_Tracker.gs" data-save="Research_Supervision_Tracker.gs">下载 .gs</a><span role="status"></span></div>
           <details><summary>查看源代码</summary>

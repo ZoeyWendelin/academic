@@ -29,12 +29,14 @@
           <div class="articlehead"><div class="meta">
           <a href="index.html">← 研究工具与提示词</a><span>创意项目 · 创作与编程</span></div>
           <h1>给朋友做一本离线相册</h1>
-          <p class="standfirst">做生日相册时，我最担心的是把文件交给朋友后，照片还留在我的电脑里。于是我把“可以带走”拆成两次独立测试。</p><div class="project-actions"><a class="textlink" href="#example">查看示例 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="#template">获取提示词 <span class="arrow" aria-hidden="true">→</span></a></div></div><section class="preview" id="example"><div class="exercise"><div><span class="eyebrow">试一试</span>
+          <p class="standfirst">做生日相册时，我最担心的是把文件交给朋友后，照片还留在我的电脑里。于是我把“可以带走”拆成两次独立测试。</p><div class="project-actions"><a class="textlink" href="#example">查看示例 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="#collaboration">人机协作 <span class="arrow" aria-hidden="true">→</span></a><a class="textlink" href="#template">获取提示词 <span class="arrow" aria-hidden="true">→</span></a></div></div><section class="preview" id="example"><div class="exercise"><div><span class="eyebrow">试一试</span>
               <h2>换电脑之前</h2></div><div><p>假设你关掉浏览器，第二天重新打开，照片还在。你把相册文件拷到一台没联网的电脑上，却只看到了文字。第一个测试证明了什么？还要检查什么？</p><details>
               <summary>对照我的思路</summary>
               <p>第一步只验证了原设备能保存数据。第二步要检查导出文件是否包含图片本身。用两张同名但内容不同的测试图，再核对日期、图说和图片能否一一对应。</p></details></div></div></section>
-          <div class="spread"><aside><nav aria-label="篇内导航"><a href="#example">查看示例</a><a href="#method">把分享写进设计</a><a href="#template">可复用的提示词</a><a href="#check">验证与局限</a><a href="#history">更新记录</a></nav></aside>
-          <div class="prose"><section id="method"><h2>把分享写进设计</h2><p>我希望自己能继续编辑，也希望朋友拿到的那一份可以独立打开。我把可编辑的原件和只读副本分开，让每份副本标明导出时间。</p></section><section id="template"><h2>可复用的提示词</h2><p>替换方括号中的信息，练习时只使用适合分享的材料。</p><div class="sample"><pre tabindex="0">请设计一本在电脑上离线运行的[生日主题]手账。每条记录有日期、人物、照片、图片说明和感想，支持翻页与连续滚动。所有字体、脚本和图片均保存在本地，禁止网络请求。
+          <div class="spread"><aside><nav aria-label="篇内导航"><a href="#example">查看示例</a><a href="#method">把分享写进设计</a><a href="#collaboration">人机协作</a><a href="#template">可复用的提示词</a><a href="#check">验证与局限</a><a href="#history">更新记录</a></nav></aside>
+          <div class="prose"><section id="method"><h2>把分享写进设计</h2><p>我希望自己能继续编辑，也希望朋友拿到的那一份可以独立打开。我把可编辑的原件和只读副本分开，让每份副本标明导出时间。</p></section><section class="collaboration" id="collaboration">
+          <h2>人机协作</h2>
+          <dl class="notes"><div><dt>我的设计</dt><dd>我把验收放在朋友收到礼物的那一刻。她手边只有一只 U 盘和另一台电脑，应该能看到每张照片和对应的文字。</dd></div><div><dt>ChatGPT 的角色</dt><dd>我请 ChatGPT 协助编写离线相册，说明照片存在哪里，并把可编辑原件导出成能单独打开的只读副本。</dd></div><div><dt>我的检验方法</dt><dd>我给出两张同名照片这个测试条件。要核对的是换电脑后每张照片是否仍然配着原来的图说，光数照片张数会漏掉错配。</dd></div></dl><a class="textlink" href="#example">试做示例 <span class="arrow" aria-hidden="true">→</span></a></section><section id="template"><h2>可复用的提示词</h2><p>替换方括号中的信息，练习时只使用适合分享的材料。</p><div class="sample"><pre tabindex="0">请设计一本在电脑上离线运行的[生日主题]手账。每条记录有日期、人物、照片、图片说明和感想，支持翻页与连续滚动。所有字体、脚本和图片均保存在本地，禁止网络请求。
 
 先说明数据存在哪里，再实现新增、编辑、重新打开、备份恢复和导出只读副本。只读副本要能用 U 盘带到另一台电脑，打开即可阅读。明确告诉读者副本的生成时间，原件更新后需要重新导出。
 

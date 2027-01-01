@@ -135,6 +135,32 @@ input, .sample pre {
 .selection { padding-top: clamp(46px, 5vw, 76px) }
 .section-head { justify-content: space-between; gap: .7em; margin-bottom: 1.8em }
 .section-head .textlink { flex-shrink: 0 }
+.philosophy, .spotlights {
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 8%;
+}
+.philosophy {
+  align-items: center; padding-block: clamp(46px, 5vw, 76px);
+  border-bottom: 1px solid var(--line);
+}
+.philosophy h2 { color: var(--wine) }
+.philosophy p {
+  max-width: 31em; margin-top: .9em; font-size: clamp(21px, 1.72vw, 26px);
+  line-height: 1.42; text-wrap: pretty;
+}
+.philosophy ul { margin: .45em 0 0; padding: 0; list-style: none }
+.philosophy li + li { border-top: 1px solid var(--line) }
+.question-link {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-block: .82em; gap: 1em; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.35; text-wrap: balance;
+}
+.question-link:lang(zh) { line-height: 1.6 }
+.question-link .arrow { color: var(--wine); font-size: 1.23em }
+.spotlight { padding-top: 1.55em; border-top: 1px solid var(--line) }
+.spotlight h3 { display: flex; gap: .5em; align-items: center; justify-content: space-between; color: var(--wine) }
+.spotlight p { margin-top: .7em; max-width: 28em; color: var(--dim); text-wrap: pretty }
+.spotlight:hover p { color: var(--wine) }
+.spotlight .arrow, .question-link .arrow { transition: transform .2s }
+:is(.spotlight,.question-link):hover .arrow { transform: translateX(4px) }
 .records { list-style: none; padding: 0; border-bottom: 1px solid var(--line) }
 .publications li { border-top: 1px solid var(--line); padding: 1.8em 0 }
 .publications h2 { font-size: clamp(26px, 2.45vw, 37px) }
@@ -182,6 +208,35 @@ aside a { display: block; margin-bottom: 1em }
 .prose h2 { font-size: clamp(28px, 2.7vw, 38px) }
 .prose p { margin-top: .94em }
 .prose > * + * { margin-top: 2.3em }
+.jump-links { display: flex; flex-wrap: wrap; gap: .8em 1.65em; margin-top: 1.3em }
+.jump-links .textlink { margin-top: 0 }
+.comparison {
+  margin-top: 1.5em; border-block: 1px solid var(--line); padding-block: 1.3em;
+  font-size: clamp(17px, 1.3vw, 19px); line-height: 1.4;
+}
+.scenarios { display: grid; grid-template-columns: 1fr 1fr; margin-block: 1.1em; gap: 1.5em }
+.scenarios > div { display: grid; grid-template-rows: 1fr auto auto; gap: .32em; align-content: start }
+.scenarios > div + div { border-left: 1px solid var(--line); padding-left: 1.5em }
+.scenarios p { margin: 0 }
+.scenarios strong {
+  font-size: clamp(28px, 2.6vw, 39px); letter-spacing: -.02em; color: var(--wine);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.scenarios span { color: var(--dim); font-size: .95em }
+.notes { margin: 1.1em 0 0; font-size: clamp(18px, 1.42vw, 21px) }
+.notes > div {
+  display: grid; grid-template-columns: 28% 1fr; gap: 5%; line-height: 1.5;
+  padding-block: 1em; border-top: 1px solid var(--line);
+}
+.notes dt { color: var(--wine); text-wrap: pretty }
+.notes dd { margin: 0 }
+.notes:lang(zh) dd { line-height: 1.73 }
+.strands dt { color: var(--ink) }
+.strands .arrow { margin-left: 0 }
+.collaboration .textlink { font-size: 18px; margin-top: .3em }
+.prose .context { display: none; margin-bottom: .65em; font-size: 16px; color: var(--wine) }
+.prose :target > .context { display: inline-block }
+.prose .context:hover { text-decoration: underline }
 .related { display: grid; justify-items: start; gap: .85em; border-top: 1px solid var(--line); padding-top: 1.75em }
 .related h2 { margin-bottom: .25em }
 .sample, .demo { padding: clamp(20px, 3.3vw, 46px); background: var(--light); border-top: 2px solid var(--wine) }
@@ -452,6 +507,16 @@ footer > a { margin-left: 2.5em; color: var(--wine) }
 }
 @media (max-width: 760px) {
   .wrap { width: 89% }
+  .philosophy, .spotlights { grid-template-columns: 1fr; row-gap: 1.9em }
+  .philosophy { padding-block: 2.3em 1.45em }
+  .philosophy p { font-size: 20px }
+  .philosophy .eyebrow:lang(en) { font-size: 12px; letter-spacing: .12em }
+  .spotlight { padding-top: 1.3em }
+  .spotlight h3 { font-size: clamp(21px, 5.9vw, 26px) }
+  .spotlight p { font-size: 17px }
+  .jump-links { font-size: 17px }
+  .notes > div { grid-template-columns: 1fr; gap: .4em }
+  .notes dt { font-size: 20px }
   .topbar { grid-template-columns: 1fr auto; padding-top: 9px }
   .topbar nav { grid-column: 1/-1; grid-row: 2; justify-content: space-between; gap: 0; padding: .16em 0 .45em; font-size: clamp(14px, 3.95vw, 18px) }
   .topbar nav a:lang(zh) { font-size: clamp(15px, 4.4vw, 18px) }
@@ -498,6 +563,12 @@ footer > a { margin-left: 2.5em; color: var(--wine) }
   footer > a { margin-left: auto }
 }
 @media (max-width: 510px) {
+  .scenarios { grid-template-columns: 1fr; gap: 1em }
+  .scenarios > div { grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: center; gap: .3em 1em }
+  .scenarios span { grid-column: 1/-1 }
+  .scenarios > div + div { border: 0; border-top: 1px solid var(--line); padding: 1em 0 0 }
+  .scenarios strong { font-size: clamp(23px, 6.5vw, 30px) }
+  .scenarios p:lang(zh) { line-height: 1.5 }
   .topbar .long-label { display: none }
   .topbar nav a:lang(zh) { font-size: clamp(14px, 4.2vw, 17px) }
 }
